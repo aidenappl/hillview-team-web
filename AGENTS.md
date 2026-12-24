@@ -81,6 +81,8 @@ Service **`hillview-team-web`**, zone **`hillview`** (Lattice stack 37). Server-
 | `api.request.*`                           | warn / error | a failed axios call to the Hillview APIs, with the API's `X-Request-ID` so it joins the API's own `http.request.end`                                |
 | `monitor.relay.rejected`                  | warn         | the relay refused a batch (`reason`: cross_origin, body_too_large, too_many_events, invalid_json, not_an_object) — at most once a minute per reason |
 
+**Newsletter upload alerts (run 98):** admins see a **Notify subscribers** row at the top of a video's edit modal (`components/pages/team/videos/NotifySubscribers.tsx`). It reads `GET /core/v1.1/admin/video/{id}/notify` (state and subscriber count); for a public video not yet announced, the button opens a confirm (count, thumbnail, title, a note that warm-up may delay some inboxes to the next day) and `POST`s the same path. hillviewCoreAPI records it once and sends in the background; afterwards the row says "Sent to N subscribers on <date>" and the button stays disabled. A video whose status change isn't saved yet counts as not public.
+
 ## 7. Ecosystem & related repos
 
 - **Calls:** hillviewVideoAPI, hillviewCoreAPI, hillviewAuthAPI, hillviewLinksAPI, hillviewAssetsAPI (all at `api.hillview.tv`).
