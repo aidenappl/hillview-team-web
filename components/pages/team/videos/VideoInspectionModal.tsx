@@ -24,6 +24,9 @@ import Spinner from "../../../general/Spinner";
 import formatDuration from "../../../../utils/formatDuration";
 import CaptionPreview from "./CaptionPreview";
 import CaptionEditor from "./CaptionEditor";
+import NotifySubscribers from "./NotifySubscribers";
+import { useSelector } from "react-redux";
+import { selectUser } from "../../../../redux/user/slice";
 import { Video } from "../../../../types";
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -130,6 +133,8 @@ const VideoInspectionModal = ({
 	};
 
 	const isDirty = changes && Object.keys(changes).length > 0;
+	// Newsletter upload alerts are admins' (hillviewCoreAPI checks too).
+	const isAdmin = useSelector(selectUser)?.authentication.short_name === "admin";
 	const changeCount = isDirty ? Object.keys(changes).length : 0;
 
 	const handleThumbnailUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -272,6 +277,10 @@ const VideoInspectionModal = ({
 					<div className="flex flex-col gap-5">
 						{activeTab === "video" && (
 						<>
+						{isAdmin && (
+							<NotifySubscribers video={selectedVideo} isPublic={selectedVideo.status?.id === 1 && changes?.status === undefined} />
+						)}
+
 						{/* Title */}
 						<TeamModalInput
 							title="Title"
